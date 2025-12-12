@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    container_name: react-frontend
+    ports:
+      - "5173:80"   
+    restart: always
+    depends_on:
+      - api
+  api:
+      build:
+        context: ./api
+        dockerfile: Dockerfile
+      container_name: go-api
+      ports:
+        - "8080:8080"
+      restart: always
+      depends_on:
+        - db
+      env_file: 
+        - ./api/.env.prod
+  db:
+    extends:
+      file: ./db/docker-compose.yaml
+      service: db

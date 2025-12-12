@@ -1,0 +1,11 @@
+services:
+  db:
+    container_name: db
+    image: postgres:18.1
+    restart: always
+    env_file:
+      - .env
+    tty: true
+    stdin_open: true
+    ports:
+     - 6969:5432
